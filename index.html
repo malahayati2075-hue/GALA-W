@@ -7,7 +7,7 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -32,17 +32,25 @@
             --sunset-grad: linear-gradient(135deg, #14b8a6 0%, #0891b2 50%, #0d9488 100%);
         }
 
-        * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; font-family: 'Roboto Condensed', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { margin: 0; padding: 0; background: var(--bg-gradient); min-height: 100vh; color: var(--text-main); padding-bottom: 30px; }
         .app-container { display: flex; max-width: 1200px; margin: 20px auto; background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); min-height: 95vh; box-shadow: 12px 12px 40px rgba(0,0,0,0.08), -6px -6px 15px rgba(255,255,255,0.9); border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.6); }
 
-        .pc-sidebar { width: 250px; flex-shrink: 0; background: #0d9488; display: flex; flex-direction: column; padding: 25px 15px; color: #fff; z-index: 15; }
-        .sidebar-brand { text-align: center; font-size: 1.6rem; font-weight: 800; margin-bottom: 25px; color: #fff; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2); font-family: 'Pacifico', cursive; }
+        .pc-sidebar { width: 250px; flex-shrink: 0; background: linear-gradient(180deg, #1b5e3a 0%, #14532d 55%, #0f3d22 100%); display: flex; flex-direction: column; padding: 25px 15px; color: #fff; z-index: 15; }
+        .sidebar-brand { text-align: center; font-size: 1.35rem; font-weight: 700; margin-bottom: 25px; color: #fff; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2); font-family: inherit; text-transform: uppercase; letter-spacing: 2px; }
         .sidebar-nav { display: flex; flex-direction: column; gap: 8px; }
         .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 15px; border-radius: 12px; border: none; background: transparent; font-weight: 600; color: rgba(255, 255, 255, 0.85); cursor: pointer; text-align: left; transition: all 0.2s; width: 100%; font-family: inherit; font-size: 0.9rem; }
-        .nav-item i { width: 20px; text-align: center; font-size: 1rem; }
+        .nav-item i { width: 30px; height: 30px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 0.85rem; color: #fff; background: rgba(255,255,255,0.15); box-shadow: inset 0 1px 2px rgba(255,255,255,0.2); }
         .nav-item:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
-        .nav-item.active { background: #ffffff; color: #0d9488; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .nav-item.active { background: #ffffff; color: #14532d; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+        /* Ikon menu berwarna (badge) */
+        .sidebar-nav .nav-item:nth-child(1) i, .sidebar-menu .side-item:nth-child(1) i { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+        .sidebar-nav .nav-item:nth-child(2) i, .sidebar-menu .side-item:nth-child(2) i { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+        .sidebar-nav .nav-item:nth-child(3) i, .sidebar-menu .side-item:nth-child(3) i { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+        .sidebar-nav .nav-item:nth-child(4) i, .sidebar-menu .side-item:nth-child(4) i { background: linear-gradient(135deg, #fb7185, #e11d48); }
+        .sidebar-nav .nav-item:nth-child(5) i, .sidebar-menu .side-item:nth-child(5) i { background: linear-gradient(135deg, #34d399, #059669); }
+        .sidebar-nav .nav-item:nth-child(6) i, .sidebar-menu .side-item:nth-child(6) i { background: linear-gradient(135deg, #fb923c, #ea580c); }
         .sidebar-footer { margin-top: auto; padding: 10px; text-align: center; font-size: 0.7rem; font-weight: 600; color: rgba(255, 255, 255, 0.6); border-top: 1px solid rgba(255,255,255,0.2); }
 
         .main-wrapper { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; }
@@ -54,8 +62,7 @@
         .realtime-clock { text-align: left; }
         .realtime-clock .time { font-size: 1.1rem; font-weight: 800; letter-spacing: 1px; color: var(--sore-deep); }
         .realtime-clock .date { font-size: 0.7rem; opacity: 0.9; color: var(--text-muted); }
-        .realtime-clock .hijri-date { font-size: 0.7rem; font-weight: 700; color: #2d6a4f; cursor: pointer; margin-top: 2px; text-decoration: underline dotted; display: inline-block; }
-        .realtime-clock .hijri-date:hover { opacity: 0.8; }
+
         
         .prayer-times { text-align: right; font-size: 0.65rem; line-height: 1.4; background: rgba(255,255,255,0.8); padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border-color); max-width: 180px; color: var(--text-main); z-index: 12; }
         .prayer-times .loc { font-weight: 700; color: var(--sore-deep); margin-bottom: 2px; display: block; border-bottom: 1px solid var(--border-color); padding-bottom: 2px; }
@@ -352,16 +359,16 @@
 
         .sidebar-overlay { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(15,23,42,0.5); z-index: 190; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
         .sidebar-overlay.show { opacity: 1; pointer-events: auto; }
-        .mobile-sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 250px; max-width: 80vw; background: #0d9488; z-index: 200; display: none; flex-direction: column; transform: translateX(-105%); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 8px 0 20px rgba(0,0,0,0.15); }
+        .mobile-sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 250px; max-width: 80vw; background: linear-gradient(180deg, #1b5e3a 0%, #14532d 55%, #0f3d22 100%); z-index: 200; display: none; flex-direction: column; transform: translateX(-105%); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 8px 0 20px rgba(0,0,0,0.15); }
         .mobile-sidebar.open { transform: translateX(0); }
-        .sidebar-top { display: flex; justify-content: space-between; align-items: center; padding: 15px 12px; background: #0f766e; color: #fff; }
+        .sidebar-top { display: flex; justify-content: space-between; align-items: center; padding: 15px 12px; background: #0c351f; color: #fff; }
         .sidebar-top .sidebar-brand { font-size: 1.2rem; margin: 0; padding: 0; border: none; }
         .sidebar-close { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 28px; height: 28px; border-radius: 6px; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
         .sidebar-menu { flex: 1; overflow-y: auto; padding: 8px 6px; display: flex; flex-direction: column; gap: 2px; }
         .side-item { display: flex; align-items: center; gap: 12px; padding: 12px 15px; border-radius: 12px; background: transparent; border: none; font-weight: 600; color: rgba(255, 255, 255, 0.85); cursor: pointer; font-size: 0.9rem; font-family: inherit; text-align: left; transition: all 0.15s; }
-        .side-item i { width: 20px; text-align: center; font-size: 1rem; }
+        .side-item i { width: 30px; height: 30px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 0.85rem; color: #fff; background: rgba(255,255,255,0.15); box-shadow: inset 0 1px 2px rgba(255,255,255,0.2); }
         .side-item:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
-        .side-item.active { background: #ffffff; color: #0d9488; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .side-item.active { background: #ffffff; color: #14532d; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
 
         .home-banner-img { width: 100%; height: auto; display: block; border-radius: 16px; margin-bottom: 20px; box-shadow: 0 8px 25px rgba(13, 148, 136, 0.15); }
         .home-content { padding: 10px; }
@@ -408,12 +415,12 @@
     <aside class="pc-sidebar">
         <div class="sidebar-brand">Laporan Digital</div>
         <nav class="sidebar-nav">
-            <button class="nav-item active" data-tab="0" onclick="switchTab(0)"><i class="fa-solid fa-house"></i> Beranda</button>
-            <button class="nav-item" data-tab="1" onclick="switchTab(1)"><i class="fa-solid fa-file-pen"></i> Laporan Harian</button>
-            <button class="nav-item" data-tab="2" onclick="switchTab(2)"><i class="fa-solid fa-chart-line"></i> MUTU</button>
+            <button class="nav-item active" data-tab="0" onclick="switchTab(0)"><i class="fa-solid fa-house-chimney"></i> Beranda</button>
+            <button class="nav-item" data-tab="1" onclick="switchTab(1)"><i class="fa-solid fa-notes-medical"></i> Laporan Harian</button>
+            <button class="nav-item" data-tab="2" onclick="switchTab(2)"><i class="fa-solid fa-chart-pie"></i> MUTU</button>
             <button class="nav-item" data-tab="3" onclick="switchTab(3)"><i class="fa-solid fa-magnifying-glass"></i> Cari Pasien</button>
             <button class="nav-item" data-tab="4" onclick="switchTab(4)"><i class="fa-solid fa-calendar-days"></i> Jadwal</button>
-            <button class="nav-item" data-tab="5" onclick="switchTab(5)"><i class="fa-solid fa-thumbtack"></i> Quick Access</button>
+            <button class="nav-item" data-tab="5" onclick="switchTab(5)"><i class="fa-solid fa-bolt"></i> Quick Access</button>
         </nav>
         
         <div style="margin-top: 20px; text-align: center;">
@@ -432,7 +439,6 @@
                 <div class="realtime-clock">
                     <div class="time" id="clockTime">00:00:00</div>
                     <div class="date" id="clockDate">Hari, Tanggal</div>
-                    <div class="hijri-date" id="clockHijri" onclick="adjustHijri()" title="Klik untuk menyesuaikan tanggal Hijriyah">Hijriyah: -</div>
                 </div>
             </div>
 
@@ -868,12 +874,12 @@
             <button class="sidebar-close" onclick="closeSidebar()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <nav class="sidebar-menu">
-            <button class="side-item active" data-tab="0" onclick="switchTab(0)"><i class="fa-solid fa-house"></i> Beranda</button>
-            <button class="side-item" data-tab="1" onclick="switchTab(1)"><i class="fa-solid fa-file-pen"></i> Laporan Harian</button>
-            <button class="side-item" data-tab="2" onclick="switchTab(2)"><i class="fa-solid fa-chart-line"></i> MUTU</button>
+            <button class="side-item active" data-tab="0" onclick="switchTab(0)"><i class="fa-solid fa-house-chimney"></i> Beranda</button>
+            <button class="side-item" data-tab="1" onclick="switchTab(1)"><i class="fa-solid fa-notes-medical"></i> Laporan Harian</button>
+            <button class="side-item" data-tab="2" onclick="switchTab(2)"><i class="fa-solid fa-chart-pie"></i> MUTU</button>
             <button class="side-item" data-tab="3" onclick="switchTab(3)"><i class="fa-solid fa-magnifying-glass"></i> Cari Pasien</button>
             <button class="side-item" data-tab="4" onclick="switchTab(4)"><i class="fa-solid fa-calendar-days"></i> Jadwal</button>
-            <button class="side-item" data-tab="5" onclick="switchTab(5)"><i class="fa-solid fa-thumbtack"></i> Quick Access</button>
+            <button class="side-item" data-tab="5" onclick="switchTab(5)"><i class="fa-solid fa-bolt"></i> Quick Access</button>
             <div style="margin-top: 20px; text-align: center; padding: 0 10px;">
                 <a href="https://zennezlab.github.io/Travelling-Medik/" target="_blank" title="Surat Travelling Medik">
                     <img src="tm.png" alt="Surat Travelling Medik" style="height: 300px; width: 200px; max-width: 100%; object-fit: contain; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); margin: 0 auto;">
@@ -1143,30 +1149,9 @@ function updateClock() {
     var h = String(now.getHours()).padStart(2, '0'), m = String(now.getMinutes()).padStart(2, '0'), s = String(now.getSeconds()).padStart(2, '0');
     document.getElementById('clockTime').innerText = h + ':' + m + ':' + s;
     document.getElementById('clockDate').innerText = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
-    
-    var adj = parseInt(getLocalData('hijriAdjustment', '0'), 10);
-    now.setDate(now.getDate() + adj);
-    try {
-        var hijriFmt = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
-        document.getElementById('clockHijri').innerText = 'Hijriyah: ' + hijriFmt.format(now) + ' H';
-    } catch (e) {
-        document.getElementById('clockHijri').innerText = 'Hijriyah: -';
-    }
 }
 setInterval(updateClock, 1000); updateClock();
 
-function adjustHijri() {
-    var currentAdj = parseInt(getLocalData('hijriAdjustment', '0'), 10);
-    var input = prompt('Pengaturan Penyesuaikan Tanggal Hijriyah\n\nKarena perbedaan metode Hisab & Rukyat, tanggal Hijriyah mungkin perlu disesuaikan dengan keputusan Kemenag setempat.\n\nMasukkan angka penyesuaikan (hari):\nContoh: 1 (tambah 1 hari)\n-1 (kurangi 1 hari)\n0 (Tanpa penyesuaian)\n\nNilai saat ini: ' + currentAdj, String(currentAdj));
-    if (input !== null) {
-        var newAdj = parseInt(input.trim(), 10);
-        if (!isNaN(newAdj)) {
-            setLocalData('hijriAdjustment', newAdj);
-            alert('✅ Penyesuaian disimpan! Tanggal Hijriyah akan otomatis diperbarui pada jam dan laporan.');
-            updateClock();
-        } else { alert('⚠️ Masukkan angka yang valid!'); }
-    }
-}
 
 async function fetchPrayerTimes() {
     try {
@@ -1195,14 +1180,7 @@ function formatTanggalID(value) {
     var d = new Date(value + 'T00:00:00'); if (isNaN(d.getTime())) return value;
     var hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][d.getDay()];
     var bulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'][d.getMonth()];
-    var gregText = hari + ', ' + d.getDate() + ' ' + bulan + ' ' + d.getFullYear();
-    var adj = parseInt(getLocalData('hijriAdjustment', '0'), 10);
-    var hijriDate = new Date(d);
-    hijriDate.setDate(hijriDate.getDate() + adj);
-    try {
-        var hijriFmt = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
-        return gregText + ' / ' + hijriFmt.format(hijriDate) + ' H';
-    } catch (e) { return gregText; }
+    return hari + ', ' + d.getDate() + ' ' + bulan + ' ' + d.getFullYear();
 }
 function getLocalISODate(d) { if (!d) return ''; return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 var BULAN_ID = { januari: 0, februari: 1, maret: 2, april: 3, mei: 4, juni: 5, juli: 6, agustus: 7, september: 8, oktober: 9, november: 10, desember: 11 };
